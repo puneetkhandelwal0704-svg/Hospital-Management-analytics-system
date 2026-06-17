@@ -1,0 +1,52 @@
+id,name,specialization,department_id,experience_yrs,rating,salary
+1,Aryan Maharaj,Neurologist,1,2,4.6,121631.62
+2,Udant Dewan,Orthopedic Surgeon,1,25,3.7,205913.52
+3,Gagan Sami,Psychiatrist,1,4,4.4,85403.06
+4,Ayushman Chander,Neurologist,1,8,3.8,182343.18
+5,Viraj Tiwari,Psychiatrist,1,8,4.6,199225.25
+6,Rushil Saini,Dermatologist,1,9,4.2,127292.42
+7,Saumya Mall,Orthopedic Surgeon,2,24,4.1,127238.13
+8,Nathaniel Sami,Pediatrician,2,12,3.7,144587.64
+9,Arunima Dugal,Emergency Physician,2,13,4.4,217211.81
+10,Gayathri Chaudry,Anesthesiologist,2,16,4.3,245429.68
+11,Lajita Chatterjee,Neurologist,3,19,3.9,186868.77
+12,Hemangini Lalla,Emergency Physician,3,20,3.8,91824.38
+13,Tripti Yadav,Radiologist,3,9,4.7,247487.66
+14,Kritika Brar,Pediatrician,3,5,4.1,157079.75
+15,Janaki Handa,Emergency Physician,3,7,4.1,115616.2
+16,Chakradev Kari,Anesthesiologist,4,23,4.5,183552.27
+17,Fariq Kaul,Orthopedic Surgeon,4,19,4.6,107778.42
+18,Lajita Mall,Dermatologist,4,10,5.0,188799.96
+19,Janya Gaba,Psychiatrist,4,9,4.5,223284.83
+20,Isha Kadakia,Cardiologist,4,9,4.7,216857.79
+21,Ekbal Garg,Oncologist,5,4,3.8,240294.65
+22,Nihal Shere,Anesthesiologist,5,12,3.8,164869.31
+23,Anamika Kanda,Radiologist,5,16,3.7,103737.15
+24,Daksh Karnik,Anesthesiologist,5,19,4.3,206992.35
+25,Diya Rattan,Dermatologist,5,20,4.1,117284.53
+26,Dominic Kakar,Psychiatrist,6,17,3.6,88009.78
+27,Simon Tata,Neurologist,6,6,4.4,214653.49
+28,Tara Dhar,Dermatologist,6,21,3.6,144875.28
+29,Liam Koshy,Gynecologist,6,18,3.9,174048.4
+30,Priya Rastogi,Radiologist,7,25,3.7,230414.04
+31,Theodore Devi,Oncologist,7,22,4.0,129895.02
+32,Gavin Batta,Orthopedic Surgeon,7,16,3.5,202755.65
+33,Michael Dutta,Anesthesiologist,7,10,5.0,209533.57
+34,Devansh Rajan,Neurologist,8,22,3.9,188621.41
+35,Upadhriti Wadhwa,General Physician,8,8,3.7,209626.84
+36,Advay Contractor,Psychiatrist,8,18,4.9,181820.58
+37,Harini Choudhury,Gynecologist,8,2,3.7,141706.73
+38,Radhika Dugar,Oncologist,8,9,3.6,229261.63
+39,Aarush Lall,Neurologist,8,4,4.6,218723.95
+40,Yashica Cherian,Orthopedic Surgeon,9,6,4.5,240964.28
+41,Yashica Issac,Orthopedic Surgeon,9,10,4.3,183120.97
+42,Kashvi Edwin,Pediatrician,9,19,4.6,197277.5
+43,Ekiya Suresh,Anesthesiologist,9,11,4.1,194186.78
+44,Isaac Patil,Emergency Physician,9,16,4.8,156752.64
+45,Wriddhish Bhardwaj,Pediatrician,9,9,3.6,83575.82
+46,Farhan Chada,Pediatrician,10,20,3.8,92068.82
+47,Ekapad Walia,Radiologist,10,3,3.8,233921.4
+48,Kabir Soman,Emergency Physician,10,4,4.3,127341.13
+49,Alka Wable,Gynecologist,10,8,4.3,202969.94
+50,Siddharth Zacharia,General Physician,10,20,4.2,213385.3
+51,Devika Rastogi,Dermatologist,10,8,3.6,192027.07

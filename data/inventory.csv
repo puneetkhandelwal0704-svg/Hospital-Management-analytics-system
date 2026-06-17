@@ -1,0 +1,16 @@
+id,item_name,category,quantity,unit_price,reorder_level,supplier,last_updated
+1,Paracetamol 500mg,Medicine,500,2.5,100,"Halder, Kulkarni and Dave",2026-06-15
+2,Amoxicillin 250mg,Medicine,300,8.0,80,"Gour, Dar and Kothari",2026-06-15
+3,Surgical Gloves,Supplies,1000,15.0,200,Baria and Sons,2026-06-15
+4,Syringes 5ml,Supplies,2000,3.0,500,Batra Ltd,2026-06-15
+5,IV Drip Set,Equipment,150,45.0,30,Rana and Sons,2026-06-15
+6,BP Monitor,Equipment,20,2500.0,5,Malhotra Inc,2026-06-15
+7,Oxygen Cylinder,Equipment,10,3500.0,3,"Agate, Kade and Choudhry",2026-06-15
+8,Bandages,Supplies,800,5.0,200,"Atwal, Sachdev and Chhabra",2026-06-15
+9,Antiseptic Solution,Medicine,200,35.0,50,Jhaveri-Sekhon,2026-06-15
+10,Stethoscope,Equipment,15,800.0,3,Din Ltd,2026-06-15
+11,Glucometer,Equipment,25,1200.0,5,"Dasgupta, Pillay and Nair",2026-06-15
+12,Morphine 10mg,Medicine,100,120.0,20,Radhakrishnan-Venkataraman,2026-06-15
+13,Insulin Pen,Medicine,250,180.0,60,"Maharaj, Sawhney and Jaggi",2026-06-15
+14,Thermometer,Equipment,40,250.0,10,"Dhingra, Jhaveri and Ramachandran",2026-06-15
+15,Gauze Rolls,Supplies,600,12.0,150,Guha-Kibe,2026-06-15

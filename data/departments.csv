@@ -1,0 +1,11 @@
+id,name,head_doctor,capacity,floor
+1,Cardiology,Dr. Rajesh Sharma,40,3
+2,Neurology,Dr. Priya Mehta,30,4
+3,Orthopedics,Dr. Anil Kapoor,35,2
+4,Pediatrics,Dr. Sunita Rao,50,1
+5,Oncology,Dr. Vikram Singh,25,5
+6,Emergency,Dr. Meera Iyer,60,0
+7,Dermatology,Dr. Kavya Nair,20,2
+8,Gynecology,Dr. Rekha Patel,35,3
+9,Psychiatry,Dr. Arjun Bose,20,4
+10,General Medicine,Dr. Suresh Kumar,80,1
