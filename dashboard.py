@@ -4,15 +4,25 @@ Generates HTML dashboard with live KPI values from database
 """
 
 import os
+import sys
 import base64
+
+# ── Always resolve paths relative to THIS file, not the working directory ────
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+os.chdir(ROOT)   # so analytics/database imports find data/ correctly
+
 from analytics import get_kpis
 
-os.makedirs("reports", exist_ok=True)
+os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
+os.makedirs(os.path.join(ROOT, "charts"),  exist_ok=True)
 
 
-def encode_chart(chart_path):
-    """Encode PNG chart as base64 for embedding in HTML"""
+def encode_chart(chart_name):
+    """Encode PNG chart as base64. Uses absolute path so it always works."""
+    chart_path = os.path.join(ROOT, "charts", f"{chart_name}.png")
     if not os.path.exists(chart_path):
+        print(f"  ⚠  Chart not found: {chart_path}")
         return ""
     with open(chart_path, "rb") as f:
         return base64.b64encode(f.read()).decode()
@@ -20,8 +30,18 @@ def encode_chart(chart_path):
 
 def build_dashboard():
     """Build the HTML dashboard with live KPI data and embedded charts"""
-    
-    # Fetch live KPIs from database
+
+    # ── Step 1: Always regenerate charts from live DB before building ─────────
+    print("📊 Regenerating all 15 charts from live database…")
+    try:
+        from charts_gen import generate_all
+        generate_all()
+    except Exception as e:
+        print(f"  ⚠  Chart generation failed: {e}")
+        import traceback; traceback.print_exc()
+
+    # ── Step 2: Fetch live KPIs from database ─────────────────────────────────
+    print("📈 Loading live KPIs…")
     kpis = get_kpis()
     
     # Format KPI values
@@ -40,24 +60,22 @@ def build_dashboard():
     total_revenue_display = f"₹{total_revenue/100000:.1f}L"
     collected_revenue_display = f"₹{collected_revenue/100000:.1f}L"
     
-    # Encode charts as base64
-    charts = {
-        "monthly_revenue": encode_chart("charts/monthly_revenue.png"),
-        "dept_revenue": encode_chart("charts/dept_revenue.png"),
-        "payment_mode": encode_chart("charts/payment_mode.png"),
-        "age_pyramid": encode_chart("charts/age_pyramid.png"),
-        "blood_type": encode_chart("charts/blood_type.png"),
-        "top_diagnoses": encode_chart("charts/top_diagnoses.png"),
-        "dept_admissions": encode_chart("charts/dept_admissions.png"),
-        "monthly_admissions": encode_chart("charts/monthly_admissions.png"),
-        "severity": encode_chart("charts/severity.png"),
-        "doctor_scatter": encode_chart("charts/doctor_scatter.png"),
-        "inventory": encode_chart("charts/inventory.png"),
-        "bill_histogram": encode_chart("charts/bill_histogram.png"),
-        "lab_tests": encode_chart("charts/lab_tests.png"),
-        "appointments": encode_chart("charts/appointments.png"),
-        "registration_trend": encode_chart("charts/registration_trend.png"),
-    }
+    # ── Step 3: Encode charts (now using name only, absolute path inside) ─────
+    chart_names = [
+        "monthly_revenue", "dept_revenue", "payment_mode",
+        "age_pyramid", "blood_type", "top_diagnoses",
+        "dept_admissions", "monthly_admissions", "severity",
+        "doctor_scatter", "inventory", "bill_histogram",
+        "lab_tests", "appointments", "registration_trend",
+    ]
+    charts = {name: encode_chart(name) for name in chart_names}
+
+    # Verify — show which ones are missing
+    missing = [n for n, v in charts.items() if not v]
+    if missing:
+        print(f"  ⚠  Still missing after generation: {missing}")
+    else:
+        print(f"  ✅ All {len(charts)} charts encoded successfully")
     
     # Build HTML
     html = f"""<!DOCTYPE html>
@@ -315,15 +333,16 @@ def build_dashboard():
     
     # Write HTML file to both locations
     output_paths = [
-        "reports/hospital_dashboard.html",
-        "hospital_dashboard.html"
+        os.path.join(ROOT, "reports", "hospital_dashboard.html"),
+        os.path.join(ROOT, "hospital_dashboard.html"),
     ]
     
     for output_path in output_paths:
         with open(output_path, "w", encoding="utf-8") as f:
             f.write(html)
     
-    print(f"✅ Dashboard generated → {output_paths[0]} and {output_paths[1]}")
+    print(f"✅ Dashboard → {output_paths[0]}")
+    print(f"✅ Dashboard → {output_paths[1]}")
     return output_paths[0]
 
 

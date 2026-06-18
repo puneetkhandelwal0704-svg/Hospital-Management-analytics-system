@@ -130,6 +130,8 @@ def revenue_monthly():
                 .reset_index()
                 .sort_values("bill_month")
         )
+        # Always rename to 'month' so charts_gen.py can use df["month"] consistently
+        df = df.rename(columns={"bill_month": "month"})
         for col in ["room", "medicine", "surgery", "lab"]:
             if col not in df.columns:
                 df[col] = 0.0
